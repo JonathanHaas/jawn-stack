@@ -1,0 +1,15 @@
+// Try jawn-stack in GitHub Codespaces: a temporary computer in your browser, with Docker already on it.
+// It starts four apps. To start others, change APPS, or run ./install.sh in the terminal.
+{
+  "name": "jawn-stack",
+  "image": "mcr.microsoft.com/devcontainers/universal:linux",
+  "postCreateCommand": "timeout 60 sh -c 'until docker info >/dev/null 2>&1; do sleep 1; done'; HOST=localhost APPS='sonarr radarr prowlarr sabnzbd' ./install.sh --yes",
+  "forwardPorts": [8989, 7878, 9696, 8090],
+  "portsAttributes": {
+    "8989": {"label": "Sonarr", "onAutoForward": "silent"},
+    "7878": {"label": "Radarr", "onAutoForward": "silent"},
+    "9696": {"label": "Prowlarr", "onAutoForward": "silent"},
+    "8090": {"label": "SABnzbd", "onAutoForward": "silent"}
+  },
+  "otherPortsAttributes": {"onAutoForward": "ignore"}
+}

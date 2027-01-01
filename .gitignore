@@ -1,0 +1,8 @@
+.env
+.env.*
+!.env.example
+compose.hardware.yml
+data/
+__pycache__/
+*.log
+*.tmp

@@ -1,0 +1,1497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>__TITLE__</title>
+  <meta name="description" content="Fresh downloads, ready to watch.">
+  <link rel="canonical" href="__SITE_URL__/">
+  <meta property="og:site_name" content="__SITE_NAME__">
+  <meta property="og:title" content="__TITLE__">
+  <meta property="og:description" content="Fresh downloads, ready to watch.">
+  <meta property="og:image" content="__SITE_URL__/share-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="A bucket of popcorn next to the words Movie Night">
+  <meta property="og:url" content="__SITE_URL__/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="__TITLE__">
+  <meta name="twitter:description" content="Fresh downloads, ready to watch.">
+  <meta name="twitter:image" content="__SITE_URL__/share-image.png">
+  <meta name="twitter:image:alt" content="A bucket of popcorn next to the words Movie Night">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "__SITE_URL__/#website",
+        "url": "__SITE_URL__/",
+        "name": "__SITE_NAME__",
+        "description": "A self-hosted share and request page for movies and TV. Fresh downloads, ready to watch.",
+        "inLanguage": "en-US"
+      },
+      {
+        "@type": "CollectionPage",
+        "@id": "__SITE_URL__/#webpage",
+        "url": "__SITE_URL__/",
+        "name": "__SITE_NAME__",
+        "description": "Fresh downloads, ready to watch.",
+        "inLanguage": "en-US",
+        "isPartOf": { "@id": "__SITE_URL__/#website" },
+        "primaryImageOfPage": {
+          "@type": "ImageObject",
+          "url": "__SITE_URL__/share-image.png",
+          "width": 1200,
+          "height": 630,
+          "caption": "A bucket of popcorn next to the words Movie Night"
+        }
+      }
+    ]
+  }
+  </script>
+  <link rel="preload" href="/fonts/alfa-slab-one-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+    /* Fonts: Alfa Slab One and Inter, SIL Open Font License (see /fonts/) */
+    @font-face { font-family: 'Alfa Slab One'; font-style: normal; font-weight: 400; font-display: swap; src: url('/fonts/alfa-slab-one-latin-ext.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+    @font-face { font-family: 'Alfa Slab One'; font-style: normal; font-weight: 400; font-display: swap; src: url('/fonts/alfa-slab-one-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+    @font-face { font-family: 'Inter'; font-style: normal; font-weight: 400 700; font-display: swap; src: url('/fonts/inter-latin-ext.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+    @font-face { font-family: 'Inter'; font-style: normal; font-weight: 400 700; font-display: swap; src: url('/fonts/inter-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+    :root {
+      --bg: #050a1a;
+      --glow-top: #0a2060;
+      --glow-bottom: #1a0a30;
+      --accent: #c8a84b;
+      --accent-dark: #0038b8;
+      --accent-light: #f0d060;
+      --header-bg: #080f28;
+      --stripe-a: #0038b8;
+      --stripe-b: #c8a84b;
+      --card-border: #c8a84b;
+      --footer-bg: #f0f4ff;
+      --footer-border: #0038b8;
+      --footer-text: #0038b8;
+    }
+    /* Light and dark mode. Seasonal shades come from applyColors() below. */
+    :root {
+      --surface: #ffffff;
+      --surface-2: #f3f1ee;
+      --ink: #1a1a1a;
+      --muted: #595959;
+      --rule: #dedbd6;
+      --ok: #166534;
+      --warn: #92400e;
+      --bad: #b91c1c;
+      --info: #1d4ed8;
+      --star: #7a5600;
+      --hot: #b03a08;
+      color-scheme: light;
+    }
+    html[data-theme="dark"] {
+      --surface: #1c1b1f;
+      --surface-2: #29282d;
+      --ink: #f2f0ed;
+      --muted: #b9b5b0;
+      --rule: #3b3940;
+      --ok: #4ade80;
+      --warn: #fbbf24;
+      --bad: #fca5a5;
+      --info: #93c5fd;
+      --star: #f5c518;
+      --hot: #fb923c;
+      color-scheme: dark;
+    }
+    .theme-toggle { position: absolute; top: 16px; left: 14px; background: none; border: none; cursor: pointer; padding: 6px; color: var(--page-accent); display: flex; align-items: center; }
+    .theme-toggle:focus-visible { outline: 2px solid var(--page-accent); outline-offset: 2px; border-radius: 2px; }
+    .theme-toggle .icon-sun { display: none; }
+    html[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
+    html[data-theme="dark"] .theme-toggle .icon-sun { display: block; }
+    html, body { overflow-x: hidden; }
+
+    body {
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse at 50% 0%, var(--glow-top) 0%, transparent 65%),
+        radial-gradient(ellipse at 90% 100%, var(--glow-bottom) 0%, transparent 60%);
+    }
+
+    .stripe-border {
+      background: repeating-linear-gradient(
+        180deg,
+        var(--stripe-a) 0px, var(--stripe-a) 18px,
+        var(--stripe-b) 18px, var(--stripe-b) 36px
+      );
+    }
+
+    .popcorn-box {
+      background: #ffffff;
+      border-radius: 0 0 14px 14px;
+      border: 3px solid #c2410c;
+      border-top: none;
+      clip-path: polygon(5% 0%, 95% 0%, 100% 100%, 0% 100%);
+    }
+
+    .slab { font-family: 'Alfa Slab One', serif; }
+    #req-input::placeholder { color: var(--muted); opacity: 1; }
+
+    .share-tabs { display: flex; gap: 8px; margin-bottom: 16px; }
+    .share-tab {
+      flex: 1; padding: 10px 12px; border-radius: 10px; cursor: pointer;
+      font-family: 'Alfa Slab One', serif; font-size: 0.95rem; letter-spacing: 0.03em;
+      background: transparent; color: var(--page-accent); border: 2px solid var(--accent);
+    }
+    .share-tab[aria-selected="true"] { background: var(--accent); color: var(--on-accent); }
+    .series summary { list-style: none; cursor: pointer; }
+    .series summary::-webkit-details-marker { display: none; }
+    .series summary:focus-visible { outline: 3px solid var(--accent-light); outline-offset: -3px; }
+    .series-arrow { color: var(--accent-text); font-size: 1.4rem; line-height: 1; transition: transform 0.18s; }
+    .series[open] .series-arrow { transform: rotate(90deg); }
+    .series:hover { transform: none; }
+    .season-label {
+      padding: 8px 16px; font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+      color:var(--page-accent); background: var(--header-bg);
+    }
+    .card.ep-row { border: none; border-top: 1px solid var(--rule); border-radius: 0; }
+    .card.ep-row:hover { transform: none; box-shadow: none; }
+
+    .card {
+      background: var(--surface);
+      color: var(--ink);
+      border-radius: 14px;
+      border: 3px solid var(--card-border);
+      overflow: hidden;
+      transition: transform 0.18s, box-shadow 0.18s;
+    }
+    .card:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(200,168,75,0.25); }
+
+    .card { position: relative; }
+    .card-panel {
+      background: var(--surface);
+      border-top: 1px solid var(--rule);
+    }
+    .card--compact .card-panel {
+      max-height: 0;
+      overflow: hidden;
+      border-top: none;
+      transition: max-height 0.32s ease, border-top 0s 0.32s;
+    }
+    .card--compact:hover .card-panel,
+    .card--compact.is-expanded .card-panel {
+      max-height: 420px;
+      border-top: 1px solid var(--rule);
+      transition: max-height 0.32s ease;
+    }
+    .cd-backdrop-wrap {
+      width: 100%; height: 130px; overflow: hidden; flex-shrink: 0;
+      background: var(--surface-2);
+    }
+    @keyframes cd-shimmer {
+      0% { background-position: -400px 0; }
+      100% { background-position: 400px 0; }
+    }
+    .cd-backdrop-wrap.loading {
+      background: linear-gradient(90deg, var(--surface-2) 25%, var(--rule) 50%, var(--surface-2) 75%);
+      background-size: 800px 100%;
+      animation: cd-shimmer 1.4s infinite linear;
+    }
+    .cd-backdrop {
+      width: 100%; height: 130px;
+      object-fit: cover; display: block;
+    }
+    .cd-backdrop-fallback {
+      width: 100%; height: 130px;
+      background: linear-gradient(135deg, var(--header-bg), var(--accent));
+      display: flex; align-items: center; justify-content: center; font-size: 2rem;
+    }
+    .cd-body { padding: 10px 14px 14px; }
+    .cd-tagline { font-size: 11px; color:var(--muted); font-style: italic; margin-bottom: 6px; }
+    .cd-meta { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 8px; }
+    .cd-pill {
+      font-size: 11px; padding: 2px 8px; border-radius: 99px;
+      background: var(--surface-2); color: var(--ink); font-weight: 600;
+    }
+    .cd-genre { color: var(--muted); font-weight: 400; }
+    .cd-overview { font-size: 12px; color:var(--muted); line-height: 1.55; margin: 0; }
+
+    .card-pending {
+      border-color: var(--muted);
+      border-style: dashed;
+    }
+    .card-pending .card-accent {
+      background: repeating-linear-gradient(
+        90deg, var(--rule) 0px, var(--rule) 10px, var(--surface) 10px, var(--surface) 20px
+      );
+    }
+
+    #req-results:not(:empty) {
+      background: var(--surface);
+      box-shadow: 0 12px 40px rgba(0,0,0,0.45);
+      border: 2px solid var(--accent-dark);
+      border-radius: 10px;
+      overflow: hidden;
+      box-sizing: border-box;
+    }
+    #req-results .card { border: none; border-bottom: 1px solid var(--rule); border-radius: 0; overflow: hidden; }
+    #req-results .card:first-child { border-radius: 8px 8px 0 0; }
+    #req-results .card:last-child  { border-radius: 0 0 8px 8px; border-bottom: none; }
+    #req-results .card:only-child  { border-radius: 8px; border-bottom: none; }
+    #req-results .card .card-accent { display: none; }
+
+    .card-accent {
+      background: repeating-linear-gradient(
+        90deg,
+        var(--accent) 0px, var(--accent) 10px,
+        var(--surface) 10px, var(--surface) 20px
+      );
+      height: 8px;
+    }
+
+    .rent-btn {
+      background: var(--accent);
+      color: var(--on-accent);
+      font-family: 'Alfa Slab One', serif;
+      border-radius: 8px;
+      letter-spacing: 0.04em;
+      transition: background 0.15s, transform 0.1s;
+    }
+    .rent-btn:hover { background: var(--accent-dark); color: var(--on-accent-dark); transform: scale(1.04); }
+
+    @keyframes popcorn-pop {
+      0%, 75%, 100% { transform: translateY(0) scale(1) rotate(0deg); }
+      78%  { transform: translateY(-14px) scale(1.3) rotate(-8deg); }
+      83%  { transform: translateY(4px)  scale(0.92) rotate(4deg); }
+      88%  { transform: translateY(-6px) scale(1.1) rotate(-3deg); }
+      93%  { transform: translateY(2px)  scale(0.97) rotate(1deg); }
+    }
+    .popcorn-pop {
+      display: inline-block;
+      animation: popcorn-pop 3s ease-in-out infinite;
+      transform-origin: center bottom;
+    }
+    .popcorn-wrap {
+      position: relative;
+      display: inline-block;
+    }
+    @keyframes kernel-fly {
+      0%   { opacity: 1; transform: translate(-50%, -50%) scale(0.6) rotate(0deg); }
+      100% { opacity: 0; transform: translate(calc(-50% + var(--kx)), calc(-50% + var(--ky))) scale(1) rotate(var(--kr)); }
+    }
+    .kernel-particle {
+      position: absolute;
+      left: 50%; top: 30%;
+      width: 9px; height: 11px;
+      border-radius: 50% 50% 40% 40% / 55% 55% 45% 45%;
+      background: radial-gradient(ellipse at 35% 30%, #fffde7, #ffe082 70%, #ffc107);
+      border: 1px solid #c8940a;
+      pointer-events: none;
+      animation: kernel-fly var(--kd) cubic-bezier(0.2, 0.8, 0.6, 1) forwards;
+    }
+
+    .kernel {
+      display: inline-block;
+      width: 8px; height: 8px;
+      background: #FFD200;
+      border-radius: 50%;
+      margin: 0 2px;
+    }
+
+    .kern-o {
+      display: inline-block;
+      width: 0.52em;
+      height: 0.64em;
+      background: #FFD200;
+      border-radius: 50% 50% 50% 50% / 55% 55% 45% 45%;
+      border: 2.5px solid #c8940a;
+      vertical-align: -0.04em;
+      margin: 0 0.03em;
+      box-shadow: inset 0 -2px 3px rgba(0,0,0,0.12);
+    }
+
+    .big-kernel {
+      display: inline-block;
+      width: 0.85em;
+      height: 1em;
+      background: radial-gradient(ellipse at 38% 38%, #fffde7, #ffe082 60%, #ffc107);
+      border-radius: 42% 58% 38% 62% / 52% 44% 56% 48%;
+      border: 2.5px solid #c8940a;
+      vertical-align: -0.12em;
+      margin-left: 0.12em;
+      box-shadow:
+        inset -2px -2px 5px rgba(0,0,0,0.10),
+        inset 2px 2px 4px rgba(255,255,255,0.55);
+      position: relative;
+    }
+    .big-kernel::before {
+      content: '';
+      position: absolute;
+      top: 12%; left: 14%;
+      width: 28%; height: 22%;
+      background: rgba(255,255,255,0.55);
+      border-radius: 50%;
+      transform: rotate(-20deg);
+    }
+
+    @keyframes spook-fly {
+      0%   { opacity: 1; transform: translate(-50%,-50%) scale(0.5) rotate(0deg); }
+      100% { opacity: 0; transform: translate(calc(-50% + var(--sx)), calc(-50% + var(--sy))) scale(1.2) rotate(var(--sr)); }
+    }
+    .spook-particle {
+      position: fixed;
+      pointer-events: none;
+      font-size: 1.4rem;
+      z-index: 9999;
+      animation: spook-fly var(--sd) cubic-bezier(0.15, 0.8, 0.5, 1) forwards;
+    }
+
+    @keyframes bat-float {
+      0%   { transform: translateY(0) scaleX(1); }
+      40%  { transform: translateY(-12px) scaleX(-1); }
+      80%  { transform: translateY(4px) scaleX(1); }
+      100% { transform: translateY(0) scaleX(1); }
+    }
+    .bat {
+      display: inline-block;
+      font-size: 1.3rem;
+      animation: bat-float var(--bd) ease-in-out infinite;
+      animation-delay: var(--bdelay);
+      opacity: 0.85;
+    }
+  </style>
+  <!-- Base styles. Taken from Tailwind CSS 3 (MIT license), only the parts this page uses.
+       A new helper class needs its own line here. -->
+  <style>
+    *,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}
+    ::after,::before{--tw-content:''}
+    :host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}
+    body{margin:0;line-height:inherit}
+    hr{height:0;color:inherit;border-top-width:1px}
+    abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}
+    h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}
+    a{color:inherit;text-decoration:inherit}
+    b,strong{font-weight:bolder}
+    code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}
+    small{font-size:80%}
+    sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}
+    sub{bottom:-.25em}
+    sup{top:-.5em}
+    table{text-indent:0;border-color:inherit;border-collapse:collapse}
+    button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}
+    button,select{text-transform:none}
+    button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}
+    :-moz-focusring{outline:auto}
+    :-moz-ui-invalid{box-shadow:none}
+    progress{vertical-align:baseline}
+    ::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}
+    [type=search]{-webkit-appearance:textfield;outline-offset:-2px}
+    ::-webkit-search-decoration{-webkit-appearance:none}
+    ::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}
+    summary{display:list-item}
+    blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}
+    fieldset{margin:0;padding:0}
+    legend{padding:0}
+    menu,ol,ul{list-style:none;margin:0;padding:0}
+    dialog{padding:0}
+    textarea{resize:vertical}
+    input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}
+    [role=button],button{cursor:pointer}
+    :disabled{cursor:default}
+    audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}
+    img,video{max-width:100%;height:auto}
+    [hidden]:where(:not([hidden=until-found])){display:none}
+
+    /* Small layout helpers, used as class names */
+    .mx-auto{margin-left:auto;margin-right:auto}
+    .mb-1{margin-bottom:0.25rem}
+    .mb-3{margin-bottom:0.75rem}
+    .mb-4{margin-bottom:1rem}
+    .mt-1{margin-top:0.25rem}
+    .mt-0\.5{margin-top:0.125rem}
+    .inline-block{display:inline-block}
+    .flex{display:flex}
+    .hidden{display:none}
+    .h-16{height:4rem}
+    .min-h-screen{min-height:100vh}
+    .w-12{width:3rem}
+    .min-w-0{min-width:0px}
+    .max-w-2xl{max-width:42rem}
+    .flex-1{flex:1 1 0%}
+    .flex-shrink-0{flex-shrink:0}
+    .flex-col{flex-direction:column}
+    .flex-wrap{flex-wrap:wrap}
+    .items-center{align-items:center}
+    .justify-center{justify-content:center}
+    .gap-2{gap:0.5rem}
+    .gap-3{gap:0.75rem}
+    .gap-4{gap:1rem}
+    .space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}
+    .truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .rounded-lg{border-radius:0.5rem}
+    .rounded{border-radius:0.25rem}
+    .rounded-full{border-radius:9999px}
+    .object-cover{object-fit:cover}
+    .p-4{padding:1rem}
+    .p-3{padding:0.75rem}
+    .px-4{padding-left:1rem;padding-right:1rem}
+    .px-6{padding-left:1.5rem;padding-right:1.5rem}
+    .py-16{padding-top:4rem;padding-bottom:4rem}
+    .py-2{padding-top:0.5rem;padding-bottom:0.5rem}
+    .py-3{padding-top:0.75rem;padding-bottom:0.75rem}
+    .py-6{padding-top:1.5rem;padding-bottom:1.5rem}
+    .py-8{padding-top:2rem;padding-bottom:2rem}
+    .px-1\.5{padding-left:0.375rem;padding-right:0.375rem}
+    .py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}
+    .px-2{padding-left:0.5rem;padding-right:0.5rem}
+    .px-3{padding-left:0.75rem;padding-right:0.75rem}
+    .py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}
+    .pb-2{padding-bottom:0.5rem}
+    .pt-6{padding-top:1.5rem}
+    .text-center{text-align:center}
+    .text-4xl{font-size:2.25rem;line-height:2.5rem}
+    .text-5xl{font-size:3rem;line-height:1}
+    .text-sm{font-size:0.875rem;line-height:1.25rem}
+    .text-xl{font-size:1.25rem;line-height:1.75rem}
+    .text-xs{font-size:0.75rem;line-height:1rem}
+    .text-lg{font-size:1.125rem;line-height:1.75rem}
+    .text-base{font-size:1rem;line-height:1.5rem}
+    .font-bold{font-weight:700}
+    .font-semibold{font-weight:600}
+    .uppercase{text-transform:uppercase}
+    .capitalize{text-transform:capitalize}
+    .leading-tight{line-height:1.25}
+    .tracking-tight{letter-spacing:-0.025em}
+    .tracking-widest{letter-spacing:0.1em}
+    .no-underline{-webkit-text-decoration-line:none;text-decoration-line:none}
+  </style>
+  <script>(function(){var t=localStorage.getItem('theme');document.documentElement.setAttribute('data-theme',t==='dark'?'dark':'light');})()</script>
+</head>
+<body class="min-h-screen" style="font-family: 'Inter', sans-serif;">
+
+  <!-- Menu overlay -->
+  <div id="menu-overlay" onclick="closeMenu()" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.45);z-index:200;"></div>
+
+  <!-- Activity drawer -->
+  <div id="menu-drawer" style="display:none;position:fixed;right:0;top:0;bottom:0;width:min(340px,100vw);background:var(--surface);z-index:201;overflow-y:auto;box-shadow:-6px 0 32px rgba(0,0,0,0.25);transition:transform 0.2s;">
+    <div style="background:var(--accent);padding:16px 20px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:1;">
+      <span class="slab" style="color:var(--on-accent);font-size:1.1rem;">Activity</span>
+      <button onclick="closeMenu()" style="background:none;border:none;color:var(--on-accent);font-size:1.5rem;cursor:pointer;line-height:1;padding:0 4px;">×</button>
+    </div>
+    <div style="padding:18px 20px;">
+      <div style="font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-text);margin-bottom:12px;">📥 Downloads</div>
+      <div id="menu-dl">Loading…</div>
+    </div>
+    <div style="border-top:2px solid var(--rule);padding:18px 20px;">
+      <div style="font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-text);margin-bottom:12px;">📺 TV Episodes</div>
+      <div id="menu-tv"></div>
+    </div>
+    <div style="border-top:2px solid var(--rule);padding:18px 20px;">
+      <div style="font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-text);margin-bottom:12px;">📤 Now Sharing</div>
+      <div id="menu-ul"></div>
+    </div>
+  </div>
+
+  <!-- Header box -->
+  <div id="header-box" style="background:var(--header-bg);position:relative;border-bottom:2px solid var(--accent);" class="px-6 py-6 text-center">
+    <button class="theme-toggle" id="theme-toggle" aria-label="Switch to dark mode" aria-pressed="false">
+      <svg class="icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <svg class="icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+    </button>
+    <button onclick="toggleMenu()" id="menu-btn" title="Activity" style="position:absolute;top:18px;right:18px;background:none;border:none;cursor:pointer;padding:6px;display:flex;flex-direction:column;gap:5px;">
+      <span style="display:block;width:22px;height:2px;background:var(--page-accent);border-radius:2px;"></span>
+      <span style="display:block;width:22px;height:2px;background:var(--page-accent);border-radius:2px;"></span>
+      <span style="display:block;width:22px;height:2px;background:var(--page-accent);border-radius:2px;"></span>
+    </button>
+    <div class="text-5xl mb-1">
+      <span class="popcorn-wrap" id="popcorn-wrap">
+        <span class="popcorn-pop" id="header-emoji">🍿</span>
+      </span>
+    </div>
+    <h1 class="slab text-4xl tracking-tight" id="site-title" style="color:var(--title);">__TITLE__</h1>
+    <div class="flex items-center justify-center gap-2 mt-1">
+      <span id="tagline-emoji-left" style="font-size:0.8rem;">🎃</span>
+      <span id="tagline-text" class="text-xs font-semibold tracking-widest uppercase" style="color:var(--page-accent);">Now Showing · Fresh Downloads · Made with 🧡</span>
+      <span id="tagline-emoji-right" style="font-size:0.8rem;">🎃</span>
+    </div>
+  </div>
+
+  <!-- Request section -->
+  <div class="max-w-2xl mx-auto px-4 pt-6 pb-2" style="position:relative;">
+    <div class="flex items-center gap-3 mb-3">
+      <span id="summon-emoji-left" style="font-size:0.85rem;">🕯️</span>
+      <span id="summon-label" class="text-xs font-bold tracking-widest uppercase" style="color:var(--page-accent);">Summon Something</span>
+      <span id="summon-emoji-right" style="font-size:0.85rem;">🕯️</span>
+    </div>
+    <div class="flex gap-2">
+      <input type="text" id="req-input" placeholder="Title, description, vibe…"
+             class="flex-1 min-w-0 px-4 py-2 rounded-lg text-sm"
+             style="border:2px solid var(--accent-dark); outline:none; background:var(--surface); color:var(--ink); font-family:'Inter',sans-serif; font-size:16px;"
+             oninput="debouncedSearch()"
+             onkeydown="if(event.key==='Enter') searchMovies()"
+             onblur="setTimeout(()=>{ document.getElementById('req-results').innerHTML=''; },200)">
+      <button onclick="searchMovies()" class="rent-btn px-4 py-2 text-sm">Search</button>
+    </div>
+    <div id="req-results" style="position:absolute; left:1rem; right:1rem; top:100%; z-index:100; display:flex; flex-direction:column; gap:0; border-radius:10px; padding:0;"></div>
+  </div>
+
+  <!-- Content -->
+  <div class="max-w-2xl mx-auto px-4 py-8">
+
+    <div id="season-picker" class="mb-4"></div>
+    <div id="share-tabs" class="share-tabs" role="tablist" aria-label="Shares" style="display:none;">
+      <button class="share-tab" role="tab" id="tab-movies" onclick="showShares('movies')"></button>
+      <button class="share-tab" role="tab" id="tab-tv" onclick="showShares('tv')"></button>
+    </div>
+    <div id="pending" class="space-y-4 mb-4"></div>
+    <div id="shares" class="space-y-4"></div>
+    <div id="load-more" class="text-center text-sm font-semibold py-6" style="color:var(--page-accent);display:none;">Loading more…</div>
+    <div id="empty" class="hidden text-center py-16">
+      <div id="empty-emoji" class="text-5xl mb-3" style="display:inline-block;">👻</div>
+      <p id="empty-title" class="slab text-xl" style="color:var(--ink);">Nothing haunting the queue tonight</p>
+      <p id="empty-sub" class="text-sm mt-1" style="color:var(--page-accent);">Request something spooky</p>
+    </div>
+
+  </div>
+
+  <!-- Footer band -->
+  <div id="footer-band" style="background:var(--footer-bg); border-top:2px solid var(--footer-border); border-bottom:2px solid var(--footer-border);" class="text-center py-3">
+    <span id="footer-text" style="font-family:'Alfa Slab One',serif; font-size:1.1rem; color:var(--footer-text); letter-spacing:0.06em;">Enjoy the show! 🕎</span>
+  </div>
+
+  <script>
+    // Touch tap to expand compact search cards on mobile
+    document.addEventListener('click', function(e) {
+      const card = e.target.closest('.card--compact');
+      if (!card) return;
+      if (e.target.closest('button, a')) return;
+      card.classList.toggle('is-expanded');
+    });
+
+    // Everything that comes from outside goes through these before it reaches the page
+    const HTML_CHARS = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;', '`': '&#96;' };
+    const esc = value => String(value ?? '').replace(/[&<>"'`]/g, ch => HTML_CHARS[ch]);
+    const num = value => Number.isFinite(Number(value)) ? Number(value) : 0;
+    const safeUrl = url => /^https:\/\//i.test(url || '') ? esc(url) : '';
+
+    function daysUntil(iso) {
+      return Math.ceil((new Date(iso) - new Date()) / 86400000);
+    }
+
+    function expiryBadge(iso) {
+      if (!iso) return '';
+      const d = daysUntil(iso);
+      if (d <= 0) return '';
+      if (d <= 2) return `<span class="text-xs font-bold" style="color:var(--bad);">⚠ ${d}d left</span>`;
+      if (d <= 5) return `<span class="text-xs font-bold" style="color:var(--warn);">${d} days left</span>`;
+      return `<span class="text-xs font-semibold" style="color:var(--ok);">${d} days left</span>`;
+    }
+
+    function formatDate(iso) {
+      return new Date(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+    }
+
+    // Filled in by render_page.py from the settings in .env
+    const JELLYFIN = '__JELLYFIN_URL__' || ('__JELLYFIN_PORT__' && `http://${location.hostname}:__JELLYFIN_PORT__`);  // empty without Jellyfin
+    const CAN_DELETE = '__ALLOW_DELETE__' === 'true';
+
+    function posterImg(path, size) {
+      const src = path
+        ? (path.startsWith('http') ? path : `https://image.tmdb.org/t/p/w92${path}`)
+        : null;
+      return src
+        ? `<img src="${safeUrl(src)}" class="${size} object-cover rounded flex-shrink-0" style="border:1px solid var(--rule);" loading="lazy">`
+        : `<div class="${size} flex-shrink-0 rounded flex items-center justify-center text-xl" style="background:var(--surface-2); border:1px solid var(--accent);">🎬</div>`;
+    }
+    function epLabel(s) {
+      return `S${String(num(s.season)).padStart(2,'0')}E${String(num(s.episode)).padStart(2,'0')}`;
+    }
+
+    function activeCard(s) {
+      const isTV = s.media_type === 'tv';
+      const badge = isTV ? epLabel(s) : s.year;
+      const dlUrl = s.gofile_link;
+      return `
+        <div class="card" ${s.tmdbId ? `data-result-id="${num(s.tmdbId)}" data-type="movie"` : ''}>
+          <div class="card-accent"></div>
+          <div class="p-4 flex items-center gap-4">
+            ${posterImg(s.posterPath, 'w-12 h-16')}
+            <div class="flex-1 min-w-0">
+              <div class="slab text-lg leading-tight" style="color:var(--ink);">${esc(s.title)}</div>
+              <div class="flex flex-wrap items-center gap-2 mt-1">
+                <span class="text-xs font-semibold px-1.5 py-0.5 rounded-full" style="background:var(--surface-2);color:var(--accent-text);">${esc(badge)}</span>
+                ${isTV && s.episode_title ? `<span class="text-xs" style="color:var(--muted);">${esc(s.episode_title)}</span>` : '<span class="rating-slot text-xs" style="color:var(--muted);">…</span>'}
+              </div>
+              ${isTV && s.episode_overview ? `<div class="text-xs mt-1" style="color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">${esc(s.episode_overview)}</div>` : ''}
+              <div class="flex flex-wrap items-center gap-2 mt-1">
+                <span class="text-xs" style="color:var(--muted);">${esc(s.size_human)}</span>
+                <span class="text-xs" style="color:var(--muted);">·</span>
+                <span class="text-xs" style="color:var(--muted);">Added ${formatDate(s.created)}</span>
+                <span class="text-xs" style="color:var(--muted);">·</span>
+                ${expiryBadge(s.expires)}
+              </div>
+            </div>
+            <div class="flex flex-col gap-2 flex-shrink-0">
+              ${dlUrl ? `<a href="${safeUrl(dlUrl)}" target="_blank" class="rent-btn flex-shrink-0 text-sm px-4 py-2 no-underline text-center">Get It</a>` : ''}
+              ${CAN_DELETE ? `<button onclick="deleteShare(this,event,'${num(s.radarr_movie_id)||''}','${num(s.radarr_history_id)||''}','${num(s.sonarr_history_id)||''}',${esc(JSON.stringify(s.title||''))},${num(s.year)||'null'})" title="Delete file" style="background:none;border:1px solid var(--rule);border-radius:6px;color:var(--muted);font-size:0.85rem;padding:3px 8px;cursor:pointer;transition:all 0.15s;" onmouseover="this.style.borderColor='var(--bad)';this.style.color='var(--bad)';" onmouseout="this.style.borderColor='var(--rule)';this.style.color='var(--muted)';">🗑</button>` : ''}
+            </div>
+          </div>
+          ${!isTV && s.tmdbId ? `<div class="card-panel"><div class="cd-backdrop-wrap loading"></div><div class="cd-body"></div></div>` : ''}
+        </div>`;
+    }
+
+
+    // One collapsible card per series, episodes in order under each season
+    const _openSeries = new Set();
+
+    function groupSeries(episodes) {
+      const groups = new Map();
+      for (const s of episodes) {
+        const key = String(s.sonarr_series_id || s.title);
+        if (!groups.has(key)) groups.set(key, { key, title: s.title, posterPath: s.posterPath, episodes: [] });
+        groups.get(key).episodes.push(s);
+      }
+      return [...groups.values()];
+    }
+
+    function episodeRow(s) {
+      const dlUrl = s.gofile_link;
+      return `
+        <div class="card ep-row">
+          <div class="px-4 py-3 flex items-center gap-3">
+            <div class="flex-1 min-w-0">
+              <div class="text-sm font-semibold" style="color:var(--ink);">${epLabel(s)}${s.episode_title ? ' · ' + esc(s.episode_title) : ''}</div>
+              ${s.episode_overview ? `<div class="text-xs mt-1" style="color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">${esc(s.episode_overview)}</div>` : ''}
+              <div class="flex flex-wrap items-center gap-2 mt-1">
+                <span class="text-xs" style="color:var(--muted);">${esc(s.size_human)}</span>
+                ${expiryBadge(s.expires)}
+              </div>
+            </div>
+            <div class="flex flex-col gap-2 flex-shrink-0">
+              ${dlUrl ? `<a href="${safeUrl(dlUrl)}" target="_blank" class="rent-btn flex-shrink-0 text-sm px-4 py-2 no-underline text-center">Get It</a>` : ''}
+              ${CAN_DELETE ? `<button onclick="deleteShare(this,event,'${num(s.radarr_movie_id)||''}','${num(s.radarr_history_id)||''}','${num(s.sonarr_history_id)||''}',${esc(JSON.stringify(s.title||''))},${num(s.year)||'null'})" title="Delete file" style="background:none;border:1px solid var(--rule);border-radius:6px;color:var(--muted);font-size:0.85rem;padding:3px 8px;cursor:pointer;transition:all 0.15s;" onmouseover="this.style.borderColor='var(--bad)';this.style.color='var(--bad)';" onmouseout="this.style.borderColor='var(--rule)';this.style.color='var(--muted)';">🗑</button>` : ''}
+            </div>
+          </div>
+        </div>`;
+    }
+
+    function seasonText(seasons) {
+      const nums = seasons.filter(n => n !== 0);
+      const parts = nums.length ? [`Season${nums.length === 1 ? '' : 's'} ${nums.join(', ')}`] : [];
+      if (nums.length < seasons.length) parts.push('Specials');
+      return parts.join(' + ');
+    }
+
+    function seriesCard(g) {
+      const eps = g.episodes.slice().sort((a, b) => a.season - b.season || a.episode - b.episode);
+      const seasons = [...new Set(eps.map(s => s.season))];
+      const newest = g.episodes.reduce((m, s) => s.created > m ? s.created : m, '');
+      return `
+        <details class="card series" data-series="${esc(g.key)}" ${_openSeries.has(g.key) ? 'open' : ''}>
+          <summary>
+            <div class="card-accent"></div>
+            <div class="p-4 flex items-center gap-4">
+              ${posterImg(g.posterPath, 'w-12 h-16')}
+              <div class="flex-1 min-w-0">
+                <div class="slab text-lg leading-tight" style="color:var(--ink);">${esc(g.title)}</div>
+                <div class="text-xs mt-1" style="color:var(--muted);">${eps.length} episode${eps.length === 1 ? '' : 's'} · ${esc(seasonText(seasons))}</div>
+                <div class="text-xs mt-1" style="color:var(--muted);">Added ${formatDate(newest)}</div>
+              </div>
+              <span class="series-arrow" aria-hidden="true">▸</span>
+            </div>
+          </summary>
+          ${seasons.map(n => `<div class="season-label">${n === 0 ? 'Specials' : 'Season ' + esc(n)}</div>${eps.filter(s => s.season === n).map(episodeRow).join('')}`).join('')}
+        </details>`;
+    }
+
+    // Remember which series are open, so deleting an episode doesn't close them
+    document.addEventListener('toggle', e => {
+      const key = e.target.dataset?.series;
+      if (key === undefined || !e.target.isConnected) return;
+      e.target.open ? _openSeries.add(key) : _openSeries.delete(key);
+    }, true);
+
+    async function dismissPending(id) {
+      await fetch(`/arr-control/pending?id=${id}`, {method: 'DELETE'}).catch(() => {});
+      document.querySelector(`[data-pending-id="${id}"]`)?.remove();
+    }
+
+    async function renderPendingCards(activeShares) {
+      const activeTmdbIds = new Set((activeShares||[]).map(s => String(s.tmdbId)));
+      let pending = [];
+      try {
+        pending = await fetch('/arr-control/pending').then(r => r.json());
+      } catch { pending = []; }
+      // Auto-dismiss any that are now active
+      const toRemove = pending.filter(p => activeTmdbIds.has(String(p.id)));
+      toRemove.forEach(p => fetch(`/arr-control/pending?id=${num(p.id)}`, {method: 'DELETE'}).catch(() => {}));
+      pending = pending.filter(p => !activeTmdbIds.has(String(p.id)));
+      const el = document.getElementById('pending');
+      el.innerHTML = pending.map(p => `
+        <div class="card card-pending" data-pending-id="${num(p.id)}">
+          <div class="card-accent"></div>
+          <div class="p-4 flex items-center gap-4">
+            ${posterImg(p.posterPath, 'w-12 h-16')}
+            <div class="flex-1 min-w-0">
+              <div class="slab text-lg leading-tight" style="color:var(--muted);">${esc(p.title)}</div>
+              <div class="flex flex-wrap items-center gap-2 mt-1">
+                ${p.year ? `<span class="text-xs font-semibold px-1.5 py-0.5 rounded-full" style="background:var(--surface-2);color:var(--muted);">${esc(p.year)}</span>` : ''}
+                <span class="text-xs font-semibold" style="color:var(--muted);">⏳ Requested${p.seasonLabel ? ' · ' + esc(p.seasonLabel) : ''} — waiting for download</span>
+              </div>
+            </div>
+            <button onclick="dismissPending(${num(p.id)})" title="Dismiss" style="color:var(--muted);font-size:1.2rem;line-height:1;background:none;border:none;cursor:pointer;padding:4px 8px;" onmouseover="this.style.color='var(--muted)'" onmouseout="this.style.color='var(--muted)'">×</button>
+          </div>
+        </div>`).join('');
+    }
+
+    // --- Movies / TV tabs. More items load while scrolling. The address keeps the tab, e.g. #tv ---
+    const BATCH_SIZE = 10;
+    let _tab = location.hash.startsWith('#tv') ? 'tv' : 'movies';
+    let _shown = BATCH_SIZE;
+
+    // Movies: one item per share. TV: one item per series.
+    function tabShares(tab) {
+      const list = _activeShares.filter(s => (s.media_type === 'tv') === (tab === 'tv'));
+      return tab === 'tv' ? groupSeries(list) : list;
+    }
+
+    function cardsHtml(items) {
+      return items.map(_tab === 'tv' ? seriesCard : activeCard).join('');
+    }
+
+    function loadRatings(items) {
+      if (_tab !== 'movies') return;
+      fetchRatings(items.filter(s => s.tmdbId).map(s => ({id: s.tmdbId, mediaType: 'movie'})), document.getElementById('shares'));
+    }
+
+    // Draws the current tab from the top, keeping as many items as were already loaded
+    function renderShares() {
+      const list = tabShares(_tab);
+      const items = list.slice(0, _shown);
+      const any = _activeShares.length > 0;
+
+      document.getElementById('empty').classList.toggle('hidden', any);
+      document.getElementById('share-tabs').style.display = any ? 'flex' : 'none';
+      for (const [tab, label] of [['movies', '🎬 Movies'], ['tv', '📺 TV Shows']]) {
+        const btn = document.getElementById('tab-' + tab);
+        btn.textContent = `${label} (${tabShares(tab).length})`;
+        btn.setAttribute('aria-selected', tab === _tab);
+      }
+
+      document.getElementById('shares').innerHTML = items.length ? cardsHtml(items)
+        : any ? `<p class="text-sm text-center py-8" style="color:var(--page-accent);">No ${_tab === 'tv' ? 'TV shows' : 'movies'} shared right now.</p>` : '';
+      loadRatings(items);
+      watchForMore(list.length > _shown);
+    }
+
+    function showMore() {
+      const list = tabShares(_tab);
+      const items = list.slice(_shown, _shown + BATCH_SIZE);
+      _shown += BATCH_SIZE;
+      document.getElementById('shares').insertAdjacentHTML('beforeend', cardsHtml(items));
+      loadRatings(items);
+      watchForMore(list.length > _shown);
+    }
+
+    const _moreObserver = new IntersectionObserver(entries => {
+      if (entries.some(e => e.isIntersecting)) showMore();
+    }, { rootMargin: '600px' });
+
+    // Observing again makes the browser re-check, so a tall screen keeps filling
+    function watchForMore(more) {
+      const el = document.getElementById('load-more');
+      _moreObserver.disconnect();
+      el.style.display = more ? 'block' : 'none';
+      if (more) _moreObserver.observe(el);
+    }
+
+    function showShares(tab) {
+      _tab = tab;
+      _shown = BATCH_SIZE;
+      renderShares();
+      history.replaceState(null, '', `#${_tab}`);
+    }
+
+    async function load() {
+      try {
+        const data = await fetch('shares.json?t=' + Date.now()).then(r => r.json());
+        const shares = data.shares || [];
+        // Skip deleted-episode placeholders (no title) and links gofile has removed
+        const active = shares.filter(s => s.title && !s.gone).reverse();
+        _activeShares = active;
+
+        renderPendingCards(active);
+
+        renderShares();
+      } catch {
+        document.getElementById('shares').innerHTML = '<p class="text-sm font-bold" style="color:var(--bad);">Failed to load shares.</p>';
+      }
+    }
+
+    load();
+
+    function spawnSpooks(x, y) {
+      const emojis = (THEMES[_activeTheme] || THEMES.default).deleteParticles;
+      const count = 14;
+      for (let i = 0; i < count; i++) {
+        setTimeout(() => {
+          const p = document.createElement('span');
+          p.className = 'spook-particle';
+          const angle = (Math.random() * 360) * Math.PI / 180;
+          const dist = 80 + Math.random() * 160;
+          p.style.left = x + 'px';
+          p.style.top = y + 'px';
+          p.style.setProperty('--sx', (Math.cos(angle) * dist) + 'px');
+          p.style.setProperty('--sy', (Math.sin(angle) * dist) + 'px');
+          p.style.setProperty('--sr', (Math.random() * 360 - 180) + 'deg');
+          p.style.setProperty('--sd', (0.7 + Math.random() * 0.5) + 's');
+          p.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+          document.body.appendChild(p);
+          setTimeout(() => p.remove(), 1300);
+        }, i * 35);
+      }
+    }
+
+    // Generic holiday floater (falls from top, drifts sideways)
+    function startFloater(emojis) {
+      let stopped = false;
+      window._floaterStop = () => { stopped = true; };
+      function spawn() {
+        if (stopped) return;
+        const el = document.createElement('span');
+        el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+        const size = 0.9 + Math.random() * 0.8;
+        el.style.cssText = `position:fixed;pointer-events:none;z-index:1;font-size:${size}rem;left:${Math.random()*window.innerWidth}px;top:-30px;opacity:0.75;`;
+        document.body.appendChild(el);
+        const dur = 4500 + Math.random() * 5000;
+        const drift = (Math.random() - 0.5) * 220;
+        const rot = (Math.random() - 0.5) * 360;
+        el.animate([
+          { transform: `translate(0,0) rotate(0deg)`, opacity: 0.75 },
+          { transform: `translate(${drift}px,${window.innerHeight+40}px) rotate(${rot}deg)`, opacity: 0 }
+        ], { duration: dur, easing: 'linear', fill: 'forwards' });
+        setTimeout(() => el.remove(), dur + 100);
+        setTimeout(spawn, 500 + Math.random() * 900);
+      }
+      for (let i = 0; i < 2; i++) setTimeout(spawn, i * 400);
+    }
+
+    // Pumpkin burst from popcorn header
+    const wrap = document.getElementById('popcorn-wrap');
+    function spawnKernels() {
+      const emojis = ['🎃','🎃','🎃','👻','🕷️'];
+      const count = 5 + Math.floor(Math.random() * 4);
+      for (let i = 0; i < count; i++) {
+        setTimeout(() => {
+          const k = document.createElement('span');
+          k.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+          k.style.cssText = 'position:absolute;left:50%;top:30%;pointer-events:none;font-size:2rem;';
+          const angle = (Math.random() * 160 - 80) * Math.PI / 180;
+          const dist = 45 + Math.random() * 55;
+          const tx = Math.sin(angle) * dist;
+          const ty = -Math.cos(angle) * dist - 20;
+          const rot = (Math.random() * 360 - 180);
+          const dur = 0.65 + Math.random() * 0.4;
+          k.animate([
+            { transform: 'translate(-50%,-50%) scale(0.5) rotate(0deg)', opacity: 1 },
+            { transform: `translate(calc(-50% + ${tx}px), calc(-50% + ${ty}px)) scale(1.1) rotate(${rot}deg)`, opacity: 0 }
+          ], { duration: dur * 1000, easing: 'cubic-bezier(0.2,0.8,0.6,1)', fill: 'forwards' });
+          wrap.appendChild(k);
+          setTimeout(() => k.remove(), dur * 1000 + 100);
+        }, i * 40);
+      }
+    }
+    // Fire at 78% of the 3s animation cycle = 2340ms, then every 3s
+    setTimeout(() => { spawnKernels(); setInterval(spawnKernels, 3000); }, 2340);
+
+    // --- Movie request ---
+    let searchTimer = null;
+    function debouncedSearch() {
+      clearTimeout(searchTimer);
+      const q = document.getElementById('req-input').value.trim();
+      if (q.length < 2) { document.getElementById('req-results').innerHTML = ''; return; }
+      searchTimer = setTimeout(searchMovies, 350);
+    }
+
+    const STATUS_LABEL = {
+      0: null,
+      1: ['Unknown', 'var(--muted)'],
+      2: ['Pending', 'var(--warn)'],
+      3: ['Downloading', 'var(--info)'],
+      4: ['Partly Available', 'var(--ok)'],
+      5: ['Available', 'var(--ok)'],
+    };
+
+    async function searchMovies() {
+      const q = document.getElementById('req-input').value.trim();
+      if (!q) return;
+      const box = document.getElementById('req-results');
+      box.innerHTML = '<p class="text-sm p-3" style="color:var(--muted);">Searching…</p>';
+      try {
+        const data = await fetch('/arr-control/seerr/search?q=' + encodeURIComponent(q)).then(r => r.json());
+        if (!data.ok || !data.results.length) {
+          box.innerHTML = '<p class="text-sm p-3" style="color:var(--muted);">No results found.</p>';
+          return;
+        }
+        box.innerHTML = data.results.map(r => {
+          const sl = STATUS_LABEL[r.status];
+          const badge = sl
+            ? `<span class="text-xs font-semibold px-2 py-0.5 rounded-full" style="background:var(--surface-2); color:${sl[1]};">${sl[0]}</span>`
+            : '';
+          const btn = (r.status === 5 || r.status === 4)
+            ? `<span class="text-xs font-semibold px-3 py-1.5 rounded-lg" style="background:var(--surface-2); color:var(--ok);">In Library</span>`
+            : r.mediaType === 'tv'
+              ? `<button onclick="showSeasons(${num(r.id)},this)" class="rent-btn flex-shrink-0 text-xs px-3 py-1.5">📺 Seasons</button>`
+              : `<button onclick="requestMovie(${num(r.id)},'${r.mediaType === 'tv' ? 'tv' : 'movie'}',this)" class="rent-btn flex-shrink-0 text-xs px-3 py-1.5">+ Request</button>`;
+          return `
+            <div class="card card--compact" data-result-id="${num(r.id)}" data-type="${esc(r.mediaType)}">
+              <div class="card-accent"></div>
+              <div class="p-4 flex items-center gap-4">
+                ${posterImg(r.posterPath, 'w-12 h-16')}
+                <div class="flex-1 min-w-0">
+                  <div class="slab text-base leading-tight truncate" style="color:var(--ink);">${esc(r.title)}</div>
+                  <div class="flex items-center flex-wrap gap-2 mt-0.5">
+                    ${r.year ? `<span class="text-xs font-semibold px-1.5 py-0.5 rounded-full" style="background:var(--surface-2);color:var(--accent-text);">${esc(r.year)}</span>` : ''}
+                    <span class="text-xs capitalize" style="color:var(--muted);">${esc(r.mediaType)}</span>
+                    ${badge}
+                    <span class="rating-slot text-xs" style="color:var(--muted);">…</span>
+                  </div>
+                </div>
+                ${btn}
+              </div>
+              <div class="card-panel"><div class="cd-backdrop-wrap loading"></div><div class="cd-body"></div></div>
+            </div>`;
+        }).join('');
+        fetchRatings(data.results, document.getElementById('req-results'));
+      } catch {
+        box.innerHTML = '<p class="text-sm p-3" style="color:var(--muted);">Search failed.</p>';
+      }
+    }
+
+    async function fetchRatings(items, scope = document) {
+      await Promise.all(items.map(async item => {
+        const id = item.id || item.tmdbId;
+        const type = item.mediaType || 'movie';
+        if (!id) return;
+        const card = scope.querySelector(`[data-result-id="${id}"]`);
+        if (!card) return;
+        const slot = card.querySelector('.rating-slot');
+        if (!slot) return;
+        try {
+          const d = await fetch(`/arr-control/seerr/details?id=${id}&type=${type}`).then(x => x.json());
+          if (!d.ok) { slot.textContent = ''; return; }
+          // Fill pre-rendered panel skeleton (space already reserved, no layout shift)
+          let panel = card.querySelector('.card-panel');
+          if (!panel) { panel = document.createElement('div'); panel.className = 'card-panel'; card.appendChild(panel); }
+          let metaHtml = '';
+          if (d.runtime) metaHtml += `<span class="cd-pill">${esc(d.runtime)}m</span>`;
+          if (d.rtScore) {
+            const p = parseInt(d.rtScore);
+            metaHtml += `<span class="cd-pill" style="color:${p>=60?'var(--bad)':'var(--muted)'}">${p>=60?'🍅':'🤢'} ${esc(d.rtScore)}</span>`;
+          }
+          if (d.imdbScore) metaHtml += `<span class="cd-pill" style="color:var(--star)">★ ${esc(d.imdbScore)}</span>`;
+          (d.genres||[]).forEach(g => { metaHtml += `<span class="cd-pill cd-genre">${esc(g)}</span>`; });
+          const overview = (d.overview||'').length > 280 ? d.overview.slice(0,280)+'…' : (d.overview||'');
+          const wrap = panel.querySelector('.cd-backdrop-wrap');
+          if (wrap) {
+            wrap.classList.remove('loading');
+            wrap.innerHTML = d.backdropPath
+              ? `<img class="cd-backdrop" src="https://image.tmdb.org/t/p/w780${esc(d.backdropPath)}" loading="eager">`
+              : `<div class="cd-backdrop-fallback">🎬</div>`;
+          } else {
+            panel.innerHTML = `<div class="cd-backdrop-wrap">${d.backdropPath
+              ? `<img class="cd-backdrop" src="https://image.tmdb.org/t/p/w780${esc(d.backdropPath)}" loading="eager">`
+              : `<div class="cd-backdrop-fallback">🎬</div>`}</div>`;
+          }
+          const body = panel.querySelector('.cd-body') || (() => { const b = document.createElement('div'); b.className = 'cd-body'; panel.appendChild(b); return b; })();
+          body.innerHTML = `${d.tagline ? `<div class="cd-tagline">${esc(d.tagline)}</div>` : ''}
+            ${metaHtml ? `<div class="cd-meta">${metaHtml}</div>` : ''}
+            ${overview ? `<p class="cd-overview">${esc(overview)}</p>` : ''}`;
+          let html = '';
+          if (d.rtScore) {
+            const pct = parseInt(d.rtScore);
+            const tomato = pct >= 60 ? '🍅' : '🤢';
+            html += `<span style="color:${pct>=60?'var(--hot)':'var(--muted)'}; font-weight:600;">${tomato} ${esc(d.rtScore)}</span>`;
+          }
+          if (d.imdbScore) {
+            html += `${html ? ' · ' : ''}<span style="color:var(--star); font-weight:600;">IMDb ${esc(d.imdbScore)}</span>`;
+          }
+          if (!html && d.voteAverage) {
+            html = `<span style="color:var(--star); font-weight:600;">⭐ ${d.voteAverage.toFixed(1)}</span>`;
+          }
+          slot.innerHTML = html || '';
+        } catch { slot.textContent = ''; }
+      }));
+    }
+
+    let _spData = null;
+
+    async function showSeasons(id, btn) {
+      const card = btn.closest('.card');
+      _spData = {
+        id,
+        title: card.querySelector('.slab')?.textContent?.trim() || '',
+        year: card.querySelector('[style*="FFF0F0"]')?.textContent?.trim() || '',
+        posterPath: card.querySelector('img')?.src?.match(/w92(.+)$/)?.[1] || null,
+      };
+      document.getElementById('req-results').innerHTML = '';
+      document.getElementById('req-input').value = '';
+
+      const picker = document.getElementById('season-picker');
+      picker.innerHTML = `
+        <div class="card" style="border-color:var(--rule);">
+          <div class="card-accent" style="background:repeating-linear-gradient(90deg,var(--rule) 0,var(--rule) 10px,var(--surface) 10px,var(--surface) 20px);"></div>
+          <div class="p-4 flex items-center gap-4">
+            ${posterImg(_spData.posterPath, 'w-12 h-16')}
+            <div class="flex-1 min-w-0">
+              <div class="slab text-lg leading-tight" style="color:var(--ink);">${esc(_spData.title)}</div>
+              ${_spData.year ? `<span class="text-xs font-semibold px-1.5 py-0.5 rounded-full mt-1 inline-block" style="background:var(--surface-2);color:var(--muted);">${esc(_spData.year)}</span>` : ''}
+            </div>
+            <button onclick="clearSeasonPicker()" style="color:var(--muted);font-size:1.3rem;line-height:1;background:none;border:none;cursor:pointer;padding:4px 8px;" onmouseover="this.style.color='var(--muted)'" onmouseout="this.style.color='var(--muted)'">×</button>
+          </div>
+          <div class="sp-body" style="padding:0 16px 16px;">
+            <p style="color:var(--muted);font-size:12px;">Loading…</p>
+          </div>
+        </div>`;
+
+      const body = picker.querySelector('.sp-body');
+      try {
+        const d = await fetch(`/arr-control/seerr/seasons?id=${id}`).then(r => r.json());
+        if (!d.ok || !d.seasons.length) {
+          body.innerHTML = '<p style="color:var(--bad);font-size:12px;">Could not load seasons.</p>'; return;
+        }
+        body.innerHTML = `
+          <div class="sp-seasons" style="margin-bottom:12px;">
+            ${d.seasons.map(s => `
+              <div class="sp-season" data-season="${num(s.number)}" style="border-bottom:1px solid var(--rule);">
+                <div style="display:flex;align-items:center;gap:8px;padding:8px 0;cursor:pointer;" onclick="spToggleSeason(${num(s.number)},${num(id)},this)">
+                  <span class="sp-chev" style="color:var(--muted);font-size:10px;width:12px;text-align:center;">▶</span>
+                  <input type="checkbox" class="sp-season-cb" data-season="${num(s.number)}" style="accent-color:var(--accent);width:15px;height:15px;flex-shrink:0;" checked onclick="event.stopPropagation();spSeasonCheck(${num(s.number)},this)">
+                  <span style="color:var(--ink);font-size:13px;font-weight:600;flex:1;">${esc(s.name)}</span>
+                  <span style="color:var(--muted);font-size:11px;">${esc(s.episodeCount)} eps</span>
+                </div>
+                <div class="sp-eps" style="display:none;padding-bottom:4px;"></div>
+              </div>`).join('')}
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button onclick="requestTV(this)" class="rent-btn text-xs px-3 py-1.5">Request Selected</button>
+          </div>`;
+      } catch {
+        body.innerHTML = '<p style="color:var(--bad);font-size:12px;">Error loading seasons.</p>';
+      }
+    }
+
+    async function spToggleSeason(seasonNum, tvId, headerEl) {
+      const seasonDiv = headerEl.closest('.sp-season');
+      const epsDiv = seasonDiv.querySelector('.sp-eps');
+      const chev = seasonDiv.querySelector('.sp-chev');
+      const open = epsDiv.style.display !== 'none';
+      epsDiv.style.display = open ? 'none' : 'block';
+      chev.textContent = open ? '▶' : '▼';
+      if (open || epsDiv.dataset.loaded) return;
+      epsDiv.dataset.loaded = '1';
+      epsDiv.innerHTML = '<p style="color:var(--muted);font-size:11px;padding:4px 0 4px 20px;">Loading episodes…</p>';
+      try {
+        const d = await fetch(`/arr-control/seerr/episodes?id=${tvId}&season=${seasonNum}`).then(r => r.json());
+        if (!d.ok || !d.episodes.length) { epsDiv.innerHTML = '<p style="color:var(--muted);font-size:11px;padding-left:20px;">No episodes.</p>'; return; }
+        epsDiv.innerHTML = d.episodes.map(ep => `
+          <label style="display:flex;align-items:center;gap:8px;padding:3px 0 3px 20px;cursor:pointer;">
+            <input type="checkbox" class="sp-ep-cb" data-season="${seasonNum}" data-ep="${num(ep.number)}" style="accent-color:var(--accent);width:13px;height:13px;flex-shrink:0;" checked onchange="spSyncSeasonCb(${seasonNum})">
+            <span style="color:var(--muted);font-size:11px;min-width:28px;flex-shrink:0;">E${String(num(ep.number)).padStart(2,'0')}</span>
+            <span style="color:var(--muted);font-size:12px;">${esc(ep.name)}</span>
+          </label>`).join('');
+      } catch { epsDiv.innerHTML = '<p style="color:var(--bad);font-size:11px;padding-left:20px;">Error.</p>'; }
+    }
+
+    function spSeasonCheck(seasonNum, cb) {
+      const epsDiv = document.querySelector(`.sp-season[data-season="${seasonNum}"] .sp-eps`);
+      epsDiv?.querySelectorAll('.sp-ep-cb').forEach(e => e.checked = cb.checked);
+    }
+
+    function spSyncSeasonCb(seasonNum) {
+      const epBoxes = [...(document.querySelector(`.sp-season[data-season="${seasonNum}"] .sp-eps`)?.querySelectorAll('.sp-ep-cb') || [])];
+      if (!epBoxes.length) return;
+      const cb = document.querySelector(`.sp-season-cb[data-season="${seasonNum}"]`);
+      if (cb) cb.checked = epBoxes.some(e => e.checked);
+    }
+
+    function clearSeasonPicker() {
+      document.getElementById('season-picker').innerHTML = '';
+      _spData = null;
+    }
+
+    async function requestTV(btn) {
+      if (!_spData) return;
+      // Collect seasons: any season whose season-cb is checked (or has ≥1 ep checked)
+      const seasonDivs = [...document.querySelectorAll('.sp-season')];
+      const seasons = seasonDivs
+        .filter(sd => {
+          const epBoxes = [...sd.querySelectorAll('.sp-ep-cb')];
+          // If episodes loaded, use ep-level; otherwise use season checkbox
+          return epBoxes.length ? epBoxes.some(e => e.checked) : sd.querySelector('.sp-season-cb')?.checked;
+        })
+        .map(sd => +sd.dataset.season);
+      if (!seasons.length) {
+        btn.textContent = 'Pick something';
+        setTimeout(() => btn.textContent = 'Request Selected', 1500);
+        return;
+      }
+      btn.disabled = true; btn.textContent = '…';
+      const {id, title, year, posterPath} = _spData;
+      const seasonLabel = seasons.length === 1 ? `S${String(seasons[0]).padStart(2,'0')}` : `${seasons.length} seasons`;
+      try {
+        const res = await fetch('/arr-control/seerr/request', {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({mediaId: id, mediaType: 'tv', seasons}),
+        });
+        if (res.ok) {
+          btn.textContent = 'Summoned! 👻'; btn.style.background = '#166534'; btn.style.color = '#fff';
+          const r = btn.getBoundingClientRect();
+          spawnSpooks(r.left + r.width/2, r.top + r.height/2);
+          await fetch('/arr-control/pending', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({id, type: 'tv', title, year, posterPath, seasons, seasonLabel}),
+          }).catch(() => {});
+          renderPendingCards(_activeShares);
+          setTimeout(() => clearSeasonPicker(), 1000);
+        } else {
+          btn.textContent = res.status === 409 ? 'Already requested' : 'Error'; btn.disabled = false;
+        }
+      } catch { btn.textContent = 'Error'; btn.disabled = false; }
+    }
+
+    // ---- Seasonal Theme Engine ----
+    const THEMES = __THEMES__; // app/themes.json, filled in by render_page.py
+
+    let _activeTheme = 'default';
+
+    function detectTheme() {
+      const now = new Date();
+      const m = now.getMonth() + 1, d = now.getDate();
+      for (const [key, t] of Object.entries(THEMES)) {
+        if (!t.range) continue;
+        const [[sm, sd], [em, ed]] = t.range;
+        if (sm > em) { // year-wrap (Dec–Jan)
+          if ((m === sm && d >= sd) || m > sm || m < em || (m === em && d <= ed)) return key;
+        } else {
+          if ((m > sm || (m === sm && d >= sd)) && (m < em || (m === em && d <= ed))) return key;
+        }
+      }
+      return 'default';
+    }
+
+    // --- Color helpers: keep every seasonal color readable in light and dark mode ---
+    const toRgb = hex => [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16));
+    const mix = (a, b, share) => '#' + toRgb(a).map((v, i) => Math.round(v + (toRgb(b)[i] - v) * share).toString(16).padStart(2, '0')).join('');
+    function luminance(hex) {
+      const [r, g, b] = toRgb(hex).map(v => (v /= 255) <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
+      return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+    }
+    function contrast(a, b) {
+      const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x);
+      return (hi + 0.05) / (lo + 0.05);
+    }
+    // Shift a color toward black or white until it reads clearly on every background given
+    function readable(color, backgrounds, toward) {
+      let c = color;
+      for (let share = 0; share <= 1; share += 0.04) {
+        c = mix(color, toward, share);
+        if (backgrounds.every(b => contrast(c, b) >= 4.6)) break;
+      }
+      return c;
+    }
+    const textOn = bg => contrast('#ffffff', bg) >= 4.5 ? '#ffffff' : '#1a1a1a';
+
+    function applyColors() {
+      const t = THEMES[_activeTheme] || THEMES.default;
+      const root = document.documentElement;
+      const dark = root.getAttribute('data-theme') === 'dark';
+      const base = getComputedStyle(root);
+      const surfaces = ['--surface', '--surface-2'].map(k => base.getPropertyValue(k).trim());
+      const css = { ...t.css };
+      const accent = css['--accent'], accentDark = css['--accent-dark'];
+      if (dark) {
+        css['--footer-bg'] = css['--header-bg'];
+      } else {
+        css['--bg'] = mix(accent, '#ffffff', 0.93);
+        css['--glow-top'] = mix(accent, '#ffffff', 0.78);
+        css['--glow-bottom'] = mix(accentDark, '#ffffff', 0.88);
+        css['--header-bg'] = mix(accent, '#ffffff', 0.86);
+      }
+      const page = ['--bg', '--glow-top', '--glow-bottom', '--header-bg'].map(k => css[k]).filter(v => v.startsWith('#'));
+      const toward = dark ? '#ffffff' : '#000000';
+      css['--title'] = readable(accent, page, toward);
+      css['--page-accent'] = readable(dark ? css['--accent-light'] : accentDark, page, toward);
+      css['--accent-text'] = readable(accent, surfaces, toward);
+      css['--on-accent'] = textOn(accent);
+      css['--on-accent-dark'] = textOn(accentDark);
+      css['--footer-text'] = readable(t.footerTextColor, [css['--footer-bg']], toward);
+      for (const [k, v] of Object.entries(css)) root.style.setProperty(k, v);
+    }
+
+    function applyTheme(key) {
+      const t = THEMES[key] || THEMES.default;
+      _activeTheme = key;
+      applyColors();
+      const setText = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+      setText('site-title', t.title);
+      setText('header-emoji', t.headerEmoji);
+      setText('tagline-emoji-left', t.taglineEmojiL);
+      setText('tagline-text', t.tagline);
+      setText('tagline-emoji-right', t.taglineEmojiR);
+      setText('summon-emoji-left', t.summonEmojiL);
+      setText('summon-label', t.summonLabel);
+      setText('summon-emoji-right', t.summonEmojiR);
+      setText('empty-emoji', t.emptyEmoji);
+      setText('empty-title', t.emptyTitle);
+      setText('empty-sub', t.emptySub);
+      setText('past-emoji-left', t.pastEmojiL);
+      setText('past-label', t.pastLabel);
+      setText('past-emoji-right', t.pastEmojiR);
+      setText('footer-text', t.footerText);
+      const ft = document.getElementById('footer-text');
+      if (ft) ft.style.color = 'var(--footer-text)';
+      if (window._floaterStop) { window._floaterStop(); window._floaterStop = null; }
+      if (t.floater === 'floater' && t.floaterEmoji && t.floaterEmoji.length) startFloater(t.floaterEmoji);
+    }
+
+    // Apply theme before load so colors are right immediately
+    applyTheme(detectTheme());
+
+    // Light/dark switch
+    (function () {
+      const btn = document.getElementById('theme-toggle');
+      function apply(dark) {
+        document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+        btn.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+        btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+        applyColors();
+      }
+      apply(localStorage.getItem('theme') === 'dark');
+      btn.addEventListener('click', () => {
+        const dark = document.documentElement.getAttribute('data-theme') !== 'dark';
+        localStorage.setItem('theme', dark ? 'dark' : 'light');
+        apply(dark);
+      });
+    })();
+
+    // --- Activity drawer ---
+    let _menuOpen = false, _menuTimer = null, _activeShares = [];
+
+    function toggleMenu() { _menuOpen ? closeMenu() : openMenu(); }
+
+    function openMenu() {
+      _menuOpen = true;
+      document.getElementById('menu-overlay').style.display = 'block';
+      document.getElementById('menu-drawer').style.display = 'block';
+      populateUploads();
+      loadMenuDownloads();
+      _menuTimer = setInterval(loadMenuDownloads, 12000);
+    }
+
+    function closeMenu() {
+      _menuOpen = false;
+      document.getElementById('menu-overlay').style.display = 'none';
+      document.getElementById('menu-drawer').style.display = 'none';
+      clearInterval(_menuTimer);
+    }
+
+    function populateUploads() {
+      const el = document.getElementById('menu-ul');
+      if (!_activeShares.length) { el.innerHTML = '<p style="color:var(--muted);font-size:12px;">Nothing sharing right now.</p>'; return; }
+      el.innerHTML = _activeShares.map(s => {
+        const isTV = s.media_type === 'tv';
+        const ep = isTV ? epLabel(s) : null;
+        const metaLine = isTV
+          ? `${ep}${s.episode_title ? ' · ' + s.episode_title : ''} · ${s.size_human} · ${expiryBadge(s.expires).replace(/<[^>]+>/g,'')}`
+          : `${s.year} · ${s.size_human} · ${expiryBadge(s.expires).replace(/<[^>]+>/g,'')}`;
+        const posterSrc = s.posterPath
+          ? (s.posterPath.startsWith('http') ? s.posterPath : `https://image.tmdb.org/t/p/w92${s.posterPath}`)
+          : null;
+        const posterEl = posterSrc
+          ? `<img src="${safeUrl(posterSrc)}" loading="lazy" style="width:28px;height:38px;object-fit:cover;border-radius:3px;flex-shrink:0;">`
+          : `<div style="width:28px;height:38px;background:var(--surface-2);border-radius:3px;flex-shrink:0;display:flex;align-items:center;justify-content:center;">🎬</div>`;
+        return `
+          <a href="${safeUrl(s.gofile_link)}" target="_blank" style="display:flex;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid var(--rule);text-decoration:none;color:inherit;">
+            ${posterEl}
+            <div style="flex:1;min-width:0;">
+              <div style="font-size:13px;font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(s.title)}</div>
+              <div style="font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(metaLine)}</div>
+              ${isTV && s.episode_overview ? `<div style="font-size:10px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(s.episode_overview)}</div>` : ''}
+            </div>
+            <span style="font-size:16px;flex-shrink:0;">↓</span>
+          </a>`;
+      }).join('');
+    }
+
+    async function loadMenuDownloads() {
+      const el = document.getElementById('menu-dl');
+      try {
+        const d = await fetch('/arr-control/downloads').then(r => r.json());
+        if (!d.ok) { el.innerHTML = '<span style="color:var(--bad);font-size:12px;">Unavailable</span>'; return; }
+        let html = '';
+        if (d.paused) html += '<div style="color:var(--warn);font-size:12px;font-weight:600;margin-bottom:8px;">⏸ Queue paused</div>';
+        else if (d.active.length && d.speed !== '0') html += `<div style="color:var(--ok);font-size:11px;margin-bottom:8px;">↓ ${(+d.speed/1024).toFixed(1)} MB/s</div>`;
+        if (!d.active.length) {
+          html += '<p style="color:var(--muted);font-size:12px;">No active downloads</p>';
+        } else {
+          html += d.active.map(s => `
+            <div style="margin-bottom:12px;">
+              <div style="font-size:12px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:4px;" title="${esc(s.name)}">${esc(s.name)}</div>
+              <div style="background:var(--rule);border-radius:4px;height:5px;">
+                <div style="background:var(--accent);height:5px;border-radius:4px;width:${num(s.pct)}%;transition:width .5s;"></div>
+              </div>
+              <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:3px;">
+                <span>${esc(s.pct)}%</span><span>${d.paused ? '—' : esc(s.eta)}</span>
+              </div>
+            </div>`).join('');
+        }
+        if (d.recent.length) {
+          html += '<div style="margin-top:4px;padding-top:12px;border-top:1px solid var(--rule);font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:8px;">Recent</div>';
+          html += d.recent.map(s => `
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:4px 0;border-bottom:1px solid var(--rule);">
+              <span style="font-size:12px;color:var(--muted);flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(s.name)}</span>
+              <span style="font-size:11px;font-weight:600;flex-shrink:0;margin-left:8px;color:${s.status==='Completed'?'var(--ok)':'var(--muted)'};">${esc(s.status)}</span>
+            </div>`).join('');
+        }
+        el.innerHTML = html;
+
+        // TV section
+        const tvEl = document.getElementById('menu-tv');
+        if (tvEl) {
+          let tvHtml = '';
+          if (d.tv_queue?.length) {
+            tvHtml += '<div style="margin-bottom:10px;">';
+            tvHtml += d.tv_queue.map(e => `
+              <div style="margin-bottom:10px;">
+                <div style="font-size:12px;font-weight:600;color:var(--ink);">${esc(e.show)}</div>
+                <div style="font-size:11px;color:var(--muted);margin-bottom:3px;">S${String(num(e.season)).padStart(2,'0')}E${String(num(e.episode)).padStart(2,'0')}</div>
+                <div style="background:var(--rule);border-radius:4px;height:5px;">
+                  <div style="background:var(--accent);height:5px;border-radius:4px;width:${num(e.pct)}%;transition:width .5s;"></div>
+                </div>
+                <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:3px;">
+                  <span>${esc(e.pct)}%</span><span>${esc(e.eta)}</span>
+                </div>
+              </div>`).join('');
+            tvHtml += '</div>';
+          }
+          if (d.tv_recent?.length) {
+            if (d.tv_queue?.length) tvHtml += '<div style="border-top:1px solid var(--rule);margin-bottom:8px;padding-top:8px;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);">Recent</div>';
+            const hrefFor = e => {
+              const url = safeUrl(e.gofile_link) || (JELLYFIN && JELLYFIN + '/web/#/search?query=' + encodeURIComponent(e.show));
+              return url ? `href="${url}"` : '';
+            };
+            tvHtml += d.tv_recent.map(e => `
+              <a ${hrefFor(e)} target="_blank" style="display:flex;align-items:center;gap:6px;padding:4px 0;border-bottom:1px solid var(--rule);text-decoration:none;color:inherit;">
+                <span style="font-size:12px;font-weight:600;color:var(--muted);flex-shrink:0;">${esc(e.show)}</span>
+                <span style="font-size:11px;color:var(--muted);flex-shrink:0;">S${String(num(e.season)).padStart(2,'0')}E${String(num(e.episode)).padStart(2,'0')}</span>
+                <span style="font-size:11px;color:var(--muted);margin-left:auto;flex-shrink:0;">${esc(e.date)}</span>
+                ${e.gofile_link ? '<span style="font-size:13px;flex-shrink:0;margin-left:2px;">↓</span>' : ''}
+              </a>`).join('');
+          }
+          if (!tvHtml) tvHtml = '<p style="color:var(--muted);font-size:12px;">No TV episodes yet.</p>';
+          tvEl.innerHTML = tvHtml;
+        }
+      } catch { el.innerHTML = '<span style="color:var(--bad);font-size:12px;">Error</span>'; }
+    }
+
+    async function requestMovie(id, type, btn) {
+      btn.disabled = true;
+      btn.textContent = '…';
+      // Grab card info for the pending display
+      const card = btn.closest('.card');
+      const title = card?.querySelector('.slab')?.textContent?.trim() || '';
+      const year = card?.querySelector('[style*="FFF0F0"]')?.textContent?.trim() || '';
+      const posterImg = card?.querySelector('img')?.src?.match(/w92(.+)$/)?.[1] || null;
+      try {
+        const res = await fetch('/arr-control/seerr/request', {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({mediaId: id, mediaType: type}),
+        });
+        if (res.ok) {
+          btn.textContent = 'Summoned! 👻';
+          btn.style.background = '#166534'; btn.style.color = '#fff';
+          const r = btn.getBoundingClientRect();
+          spawnSpooks(r.left + r.width/2, r.top + r.height/2);
+          await fetch('/arr-control/pending', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({id, type, title, year, posterPath: posterImg}),
+          }).catch(() => {});
+          renderPendingCards(_activeShares);
+          // Close dropdown
+          setTimeout(() => { document.getElementById('req-results').innerHTML = ''; document.getElementById('req-input').value = ''; }, 800);
+        } else {
+          btn.textContent = res.status === 409 ? 'Already requested' : 'Error';
+          btn.disabled = false;
+        }
+      } catch {
+        btn.textContent = 'Error';
+        btn.disabled = false;
+      }
+    }
+
+    async function deleteShare(btn, e, radarrMovieId, radarrHistoryId, sonarrHistoryId, title, year) {
+      e.stopPropagation();
+      const isTV = !!sonarrHistoryId && !radarrMovieId;
+      const label = title + (year ? ` (${year})` : '');
+      const siteName = (THEMES[_activeTheme] || THEMES.default).title;
+      const msg = `Delete "${label}" and remove the file from disk?`;
+      if (!confirm(msg)) return;
+      btn.textContent = '…';
+      btn.disabled = true;
+      const id = radarrMovieId ? { radarr_movie_id: radarrMovieId } : { sonarr_history_id: sonarrHistoryId };
+      try {
+        const res = await fetch('/arr-control/shares/delete', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(id) });
+        if (res.ok) {
+          const card = btn.closest('.card');
+          // Big poof from card center
+          const cr = card.getBoundingClientRect();
+          const cx = cr.left + cr.width / 2, cy = cr.top + cr.height / 2;
+          const poofEmojis = (THEMES[_activeTheme] || THEMES.default).deleteParticles;
+          for (let i = 0; i < 28; i++) {
+            setTimeout(() => {
+              const p = document.createElement('span');
+              p.textContent = poofEmojis[Math.floor(Math.random() * poofEmojis.length)];
+              const size = 1.5 + Math.random() * 2.5;
+              p.style.cssText = `position:fixed;pointer-events:none;z-index:9999;font-size:${size}rem;left:${cx}px;top:${cy}px;`;
+              document.body.appendChild(p);
+              const angle = (Math.random() * 360) * Math.PI / 180;
+              const dist = 80 + Math.random() * 280;
+              const dur = 500 + Math.random() * 600;
+              p.animate([
+                { transform: 'translate(-50%,-50%) scale(0.3) rotate(0deg)', opacity: 1 },
+                { transform: `translate(calc(-50% + ${Math.cos(angle)*dist}px), calc(-50% + ${Math.sin(angle)*dist}px)) scale(1.4) rotate(${(Math.random()*720-360)}deg)`, opacity: 0 }
+              ], { duration: dur, easing: 'cubic-bezier(0.1,0.8,0.4,1)', fill: 'forwards' });
+              setTimeout(() => p.remove(), dur + 50);
+            }, i * 25);
+          }
+          card.style.transition = 'opacity 0.4s, transform 0.4s';
+          card.style.opacity = '0';
+          card.style.transform = 'scale(0.85)';
+          setTimeout(renderShares, 400);
+          // Remove from _activeShares and refresh hamburger
+          _activeShares = _activeShares.filter(s => {
+            if (radarrMovieId && String(s.radarr_movie_id) === String(radarrMovieId)) return false;
+            if (radarrHistoryId && String(s.radarr_history_id) === String(radarrHistoryId)) return false;
+            if (sonarrHistoryId && String(s.sonarr_history_id) === String(sonarrHistoryId)) return false;
+            return true;
+          });
+          populateUploads();
+        } else {
+          btn.textContent = '🗑';
+          btn.disabled = false;
+          alert('Delete failed');
+        }
+      } catch {
+        btn.textContent = '🗑';
+        btn.disabled = false;
+      }
+    }
+  </script>
+</body>
+</html>

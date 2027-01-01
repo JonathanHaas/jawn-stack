@@ -1,0 +1,10 @@
+- resources:
+    cpu: true
+    memory: true
+    uptime: true
+- resources:
+    label: Media
+    disk: /media
+- datetime:
+    text_size: md
+    format: {timeStyle: short, dateStyle: short}

@@ -1,0 +1,67 @@
+# Installs the whole stack on fresh machines, like a new user would, and checks it.
+name: Test
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:   # a "Run workflow" button
+permissions:
+  contents: read
+
+jobs:
+  code:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - run: tests/secret-test.sh
+      - run: tests/install-test.sh
+      - run: python3 tests/app-test.py
+      - run: node tests/page-test.mjs
+        env: {CHROMIUM: google-chrome}
+
+  install:
+    strategy:
+      fail-fast: false
+      matrix:
+        machine: [ubuntu-24.04, ubuntu-24.04-arm]   # Intel/AMD PC, and ARM like a Raspberry Pi
+    runs-on: ${{ matrix.machine }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - name: Practice run changes nothing
+        run: |
+          ./install.sh --dry-run --yes
+          test ! -e .env
+      - name: Install, answering the questions
+        # Media server, downloader, other apps, media and settings folders, time zone, address,
+        # Popcorn's name, web address, OMDb key, holidays and uploads, go
+        run: |
+          printf '%s\n' "" "" "" "$HOME/media" "$HOME/data" Etc/UTC localhost \
+            "Test Night" "" "" n n "" | ./install.sh
+      - run: tests/stack-test.sh
+      - name: The answers were used
+        run: |
+          grep -x 'POPCORN_NAME="Test Night"' .env
+          grep -x 'SHARE_UPLOADS=false' .env
+          curl -fs http://localhost:8088/ | grep '<title>Test Night</title>'
+      - name: Installing again changes nothing
+        run: |
+          state() {
+            sha256sum .env "$HOME"/data/homepage/*.yaml "$HOME/data/popcorn/dashboard.env"
+            docker compose ps -q jellyfin seerr sonarr radarr prowlarr sabnzbd dashboard
+          }
+          state > "$RUNNER_TEMP/before"
+          ./install.sh --yes
+          state | diff "$RUNNER_TEMP/before" -
+      - run: tests/stack-test.sh
+      - name: Switch some apps off
+        # Change: own media server, Sonarr and Popcorn off. Enter keeps the other answers, and skips
+        # connecting a Jellyfin and Sonarr of your own.
+        run: |
+          printf '%s\n' y 2 "" "1 3 4 6" "" "" "" "" "" "" "" | ./install.sh
+          test "$(docker compose ps --services | sort | xargs)" = "dashboard prowlarr radarr sabnzbd seerr"
+      - run: tests/stack-test.sh
+      - name: Show the apps' messages
+        if: failure()
+        run: docker compose ps -a; docker compose logs --tail 40

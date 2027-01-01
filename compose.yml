@@ -1,0 +1,168 @@
+# jawn-stack: media apps plus Popcorn, for a Raspberry Pi (arm64) or a regular Linux PC (amd64).
+# Settings come from .env. Every version is fixed, so two installs of one release match.
+# An app only runs if COMPOSE_PROFILES lists its name.
+
+x-common: &common
+  restart: unless-stopped
+  logging: {driver: json-file, options: {max-size: 10m, max-file: "3"}}   # so logs can't fill the drive
+
+x-linuxserver: &linuxserver
+  <<: *common
+  environment:
+    PUID: ${PUID}
+    PGID: ${PGID}
+    TZ: ${TZ}
+    UMASK: "002"
+
+# Popcorn's three parts share one small image, built from ./app
+x-popcorn: &popcorn
+  image: jawn-stack-popcorn:1.1.0
+  build: {context: ., dockerfile: app/Dockerfile}
+  profiles: [popcorn]
+  <<: *common
+  init: true
+  user: "${PUID}:${PGID}"
+  environment:
+    TZ: ${TZ}
+    HOST: ${HOST}
+    APPS: ${COMPOSE_PROFILES:-}
+    POPCORN_NAME: ${POPCORN_NAME:-Popcorn}
+    SEASONAL_THEMES: ${SEASONAL_THEMES:-true}
+    POPCORN_URL: ${POPCORN_URL:-}
+    POPCORN_PORT: ${POPCORN_PORT}
+    JELLYFIN_URL: ${JELLYFIN_URL:-}
+    JELLYFIN_PORT: ${JELLYFIN_PORT}
+    # Your own apps, if jawn-stack doesn't run them
+    SONARR_URL: ${SONARR_URL:-}
+    SONARR_KEY: ${SONARR_KEY:-}
+    RADARR_URL: ${RADARR_URL:-}
+    RADARR_KEY: ${RADARR_KEY:-}
+    SABNZBD_URL: ${SABNZBD_URL:-}
+    SABNZBD_KEY: ${SABNZBD_KEY:-}
+    SABNZBD_PORT: ${SABNZBD_PORT}
+    PROWLARR_PORT: ${PROWLARR_PORT}
+    MEDIA_HOST_DIR: ${MEDIA_DIR}
+    OMDB_API_KEY: ${OMDB_API_KEY:-}
+    SHARE_UPLOADS: ${SHARE_UPLOADS:-false}
+    SHARE_DAYS: ${SHARE_DAYS:-10}
+    ALLOW_DELETE: ${ALLOW_DELETE:-false}
+  volumes:
+    - ${APPDATA_DIR}/popcorn:/data
+    - ${MEDIA_DIR}:/media:ro
+    # Read-only: the app keys are read from each app's own settings
+    - ${APPDATA_DIR}/sonarr:/apps/sonarr:ro
+    - ${APPDATA_DIR}/radarr:/apps/radarr:ro
+    - ${APPDATA_DIR}/prowlarr:/apps/prowlarr:ro
+    - ${APPDATA_DIR}/sabnzbd:/apps/sabnzbd:ro
+    - ${APPDATA_DIR}/seerr:/apps/seerr:ro
+
+services:
+  jellyfin:
+    profiles: [jellyfin]
+    image: jellyfin/jellyfin:12.4
+    <<: *common
+    user: "${PUID}:${PGID}"
+    environment:
+      TZ: ${TZ}
+    ports: ["${BIND_IP}:${JELLYFIN_PORT}:8096"]
+    volumes:
+      - ${APPDATA_DIR}/jellyfin/config:/config
+      - ${APPDATA_DIR}/jellyfin/cache:/cache
+      - ${MEDIA_DIR}:/media:ro
+
+  seerr:
+    profiles: [seerr]
+    image: ghcr.io/seerr-team/seerr:v3.5.2
+    <<: *common
+    init: true
+    user: "${PUID}:${PGID}"
+    environment:
+      TZ: ${TZ}
+    ports: ["${BIND_IP}:${SEERR_PORT}:5055"]
+    volumes:
+      - ${APPDATA_DIR}/seerr:/app/config
+
+  sonarr:
+    profiles: [sonarr]
+    <<: *linuxserver
+    image: lscr.io/linuxserver/sonarr:4.0.20.3014-ls11
+    ports: ["${BIND_IP}:${SONARR_PORT}:8989"]
+    volumes:
+      - ${APPDATA_DIR}/sonarr:/config
+      - ${MEDIA_DIR}:/media
+
+  radarr:
+    profiles: [radarr]
+    <<: *linuxserver
+    image: lscr.io/linuxserver/radarr:7.1.2.11103-ls333
+    ports: ["${BIND_IP}:${RADARR_PORT}:7878"]
+    volumes:
+      - ${APPDATA_DIR}/radarr:/config
+      - ${MEDIA_DIR}:/media
+
+  prowlarr:
+    profiles: [prowlarr]
+    <<: *linuxserver
+    image: lscr.io/linuxserver/prowlarr:3.2.1.5871-ls174
+    ports: ["${BIND_IP}:${PROWLARR_PORT}:9696"]
+    volumes:
+      - ${APPDATA_DIR}/prowlarr:/config
+
+  sabnzbd:
+    profiles: [sabnzbd]
+    <<: *linuxserver
+    image: lscr.io/linuxserver/sabnzbd:5.2.0-ls289
+    ports: ["${BIND_IP}:${SABNZBD_PORT}:8080"]
+    volumes:
+      - ${APPDATA_DIR}/sabnzbd:/config
+      - ${MEDIA_DIR}:/media
+
+  dashboard:
+    profiles: [dashboard]
+    image: ghcr.io/gethomepage/homepage:v2.11.0
+    <<: *common
+    environment:
+      PUID: ${PUID}
+      PGID: ${PGID}
+      TZ: ${TZ}
+      HOMEPAGE_ALLOWED_HOSTS: "${HOST}:${DASHBOARD_PORT},localhost:${DASHBOARD_PORT},127.0.0.1:${DASHBOARD_PORT}"
+      HOMEPAGE_VAR_HOST: ${HOST}
+      HOMEPAGE_VAR_JELLYFIN_PORT: ${JELLYFIN_PORT}
+      HOMEPAGE_VAR_SEERR_PORT: ${SEERR_PORT}
+      HOMEPAGE_VAR_SONARR_PORT: ${SONARR_PORT}
+      HOMEPAGE_VAR_RADARR_PORT: ${RADARR_PORT}
+      HOMEPAGE_VAR_PROWLARR_PORT: ${PROWLARR_PORT}
+      HOMEPAGE_VAR_SABNZBD_PORT: ${SABNZBD_PORT}
+      HOMEPAGE_VAR_POPCORN_PORT: ${POPCORN_PORT}
+    env_file:
+      - path: ${APPDATA_DIR}/popcorn/dashboard.env   # app keys, written by app/connect.py
+        required: false
+    ports: ["${BIND_IP}:${DASHBOARD_PORT}:3000"]
+    volumes:
+      - ${APPDATA_DIR}/homepage:/app/config
+      - ${MEDIA_DIR}:/media:ro   # disk space widget
+
+  # Popcorn's web page. The only way in to the API below.
+  popcorn:
+    image: nginx:1.30.9-alpine
+    profiles: [popcorn]
+    <<: *common
+    ports: ["${BIND_IP}:${POPCORN_PORT}:80"]
+    volumes:
+      - ./config/nginx/popcorn.conf:/etc/nginx/conf.d/default.conf:ro
+      - ${APPDATA_DIR}/popcorn/public:/usr/share/nginx/html:ro
+    depends_on: [popcorn-api]
+
+  popcorn-api:
+    <<: *popcorn
+    command: python api.py
+    volumes:
+      - ${APPDATA_DIR}/popcorn:/data
+      - ${APPDATA_DIR}/sonarr:/apps/sonarr:ro
+      - ${APPDATA_DIR}/radarr:/apps/radarr:ro
+      - ${APPDATA_DIR}/sabnzbd:/apps/sabnzbd:ro
+      - ${APPDATA_DIR}/seerr:/apps/seerr:ro
+
+  popcorn-jobs:
+    <<: *popcorn
+    command: python jobs.py

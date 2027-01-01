@@ -1,0 +1,7 @@
+title: jawn-stack
+headerStyle: clean
+statusStyle: dot
+hideVersion: true
+layout:
+  Watch: {style: row, columns: 3}
+  Downloads: {style: row, columns: 2}
