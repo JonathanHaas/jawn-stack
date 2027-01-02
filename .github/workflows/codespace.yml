@@ -1,0 +1,21 @@
+# Builds the Codespaces setup in .devcontainer like GitHub Codespaces does, and checks that its apps run.
+# The README's "Codespace" badge shows the result.
+name: Codespace
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:   # a "Run workflow" button
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: devcontainers/ci@v0.3
+        with:
+          push: never
+          runCmd: tests/stack-test.sh   # runs inside, after the installer

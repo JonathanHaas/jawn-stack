@@ -3,6 +3,7 @@
 ## Unreleased
 
 - Try it in GitHub Codespaces: a button in the README opens a temporary computer that installs Sonarr, Radarr, Prowlarr and SABnzbd by itself.
+- GitHub builds that Codespaces setup on every push to `main`, and a badge in the README shows if it works.
 
 ## 1.1.0 (2026-12-31)
 

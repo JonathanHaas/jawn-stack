@@ -9,7 +9,9 @@ docker compose up -d    # or do it yourself, see "Without the installer"
 
 You choose the apps, and bring your own Usenet provider and indexers.
 
-[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/JonathanHaas/jawn-stack) Try it in your browser, without installing anything. See [Testing](#testing).
+[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/JonathanHaas/jawn-stack) [![Codespace](https://github.com/JonathanHaas/jawn-stack/actions/workflows/codespace.yml/badge.svg?branch=main)](https://github.com/JonathanHaas/jawn-stack/actions/workflows/codespace.yml)
+
+Try it in your browser, without installing anything. See [Testing](#testing).
 
 **Contents:** [What you get](#what-you-get) · [How it fits together](#how-it-fits-together) · [What you need](#what-you-need) · [Where it runs](#where-it-runs) · [At home or in the cloud](#at-home-or-in-the-cloud) · [Quick start](#quick-start) · [Finish setting up](#finish-setting-up) · [Using apps you already have](#using-apps-you-already-have) · [What the installer does](#what-the-installer-does) · [Settings](#settings) · [Popcorn](#popcorn-optional) · [Remote access](#remote-access) · [Keys](#keys) · [Secrets](#secrets) · [Privacy](#privacy) · [Backups](#backups) · [Update or remove](#update-or-remove) · [Troubleshooting](#troubleshooting) · [FAQ](#faq) · [Testing](#testing) · [Open source](#open-source) · [Disclaimer](#disclaimer)
 
@@ -508,7 +510,7 @@ When you're done, wipe or delete it. This is the only way to try the setup scree
 
 The apps have no logins at first, so keep the ports private, which is the default. It's for looking around, not for downloads.
 
-**With GitHub's tests:** GitHub does it for free in a public copy of this repository. The workflow in `.github/workflows/test.yml` starts on every push to `main` and every pull request, or with the Run workflow button under Actions. It uses fresh arm64 and amd64 machines and needs no keys.
+**With GitHub's tests:** GitHub does it for free in a public copy of this repository. The workflow in `.github/workflows/test.yml` starts on every push to `main` and every pull request, or with the Run workflow button under Actions. It uses fresh arm64 and amd64 machines and needs no keys. A second workflow, `codespace.yml`, builds the Codespaces setup and checks its apps. The Codespace badge at the top shows its latest result.
 
 | It checks | It can't check |
 |---|---|
